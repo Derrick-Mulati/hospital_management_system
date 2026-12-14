@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Register patient{% endblock %}
+{% block content %}
+<h1>Register patient</h1>
+<form class="panel" method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="grid"><div><label for="first_name">First name *</label><input id="first_name" name="first_name" maxlength="100" required></div><div><label for="last_name">Last name *</label><input id="last_name" name="last_name" maxlength="100" required></div></div>
+  <div class="grid"><div><label for="date_of_birth">Date of birth *</label><input id="date_of_birth" name="date_of_birth" type="date" required></div>
+  <div><label for="sex">Sex (optional)</label><select id="sex" name="sex"><option value="">Not specified</option><option value="female">Female</option><option value="male">Male</option><option value="intersex">Intersex</option><option value="unknown">Unknown</option><option value="not_recorded">Not recorded</option></select></div></div>
+  <div class="grid"><div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" maxlength="40"></div><div><label for="email">Email</label><input id="email" name="email" type="email" maxlength="254"></div></div>
+  <label for="address">Address</label><textarea id="address" name="address" maxlength="500"></textarea>
+  <label for="emergency_contact">Emergency contact</label><input id="emergency_contact" name="emergency_contact" maxlength="200">
+  <button type="submit">Save patient</button>
+</form>
+{% endblock %}

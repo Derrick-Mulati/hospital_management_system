@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Document encounter{% endblock %}
+{% block content %}
+<h1>Document encounter</h1>
+<section class="panel"><p><strong>{{ appointment.first_name }} {{ appointment.last_name }}</strong> · appointment {{ appointment.appointment_at }}</p></section>
+<form class="panel" method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="summary">Clinical note *</label><textarea id="summary" name="summary" maxlength="10000" required></textarea>
+  <label for="diagnosis">Assessment / diagnosis</label><textarea id="diagnosis" name="diagnosis" maxlength="1000"></textarea>
+  <label for="plan">Plan</label><textarea id="plan" name="plan" maxlength="5000"></textarea>
+  <button type="submit">Save encounter</button>
+</form>
+{% endblock %}

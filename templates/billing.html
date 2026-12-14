@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Billing{% endblock %}
+{% block content %}
+<h1>Billing</h1>
+<section class="panel"><h2>Create invoice</h2>{% if patients %}
+<form method="post" action="{{ url_for('create_invoice') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="grid"><div><label for="patient_id">Patient *</label><select id="patient_id" name="patient_id" required><option value="">Choose a patient</option>{% for patient in patients %}<option value="{{ patient.id }}">{{ patient.last_name }}, {{ patient.first_name }} (#{{ patient.id }})</option>{% endfor %}</select></div>
+  <div><label for="description">Description *</label><input id="description" name="description" maxlength="300" required></div>
+  <div><label for="amount">Amount ({{ currency }}) *</label><input id="amount" name="amount" type="number" min="0.01" max="99999999.99" step="0.01" required></div></div>
+  <button type="submit">Create invoice</button>
+</form>{% else %}<p class="muted">Register a patient before creating an invoice.</p>{% endif %}</section>
+<section class="panel"><h2>Invoices</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Patient</th><th>Description</th><th>Amount</th><th>Status</th><th></th></tr></thead><tbody>
+{% for invoice in invoices %}<tr><td>{{ invoice.created_at }}</td><td><a href="{{ url_for('patient_detail', patient_id=invoice.patient_id) }}">{{ invoice.first_name }} {{ invoice.last_name }}</a></td><td>{{ invoice.description }}</td><td>{{ currency }} {{ '%.2f'|format(invoice.amount_cents / 100) }}</td><td>{{ invoice.status }}</td><td>{% if invoice.status == 'unpaid' %}<form class="inline" method="post" action="{{ url_for('mark_invoice_paid', invoice_id=invoice.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit">Mark paid</button></form>{% endif %}</td></tr>{% else %}<tr><td colspan="6" class="muted">No invoices.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

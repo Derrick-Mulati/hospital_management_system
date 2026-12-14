@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+<div class="actions" style="justify-content:space-between"><h1>Overview</h1><div class="actions">
+  {% if session.get('role') in ('admin','receptionist') %}<a class="button" href="{{ url_for('new_patient') }}">Register patient</a><a class="button secondary" href="{{ url_for('new_appointment') }}">Schedule appointment</a>{% endif %}
+</div></div>
+<div class="stats">
+  <div class="stat"><span class="muted">Registered patients</span><strong>{{ counts.patients }}</strong></div>
+  <div class="stat"><span class="muted">Appointments today</span><strong>{{ counts.appointments }}</strong></div>
+  {% if session.get('role') in ('admin','billing') %}<div class="stat"><span class="muted">Unpaid invoices</span><strong>{{ counts.open_invoices }}</strong></div>{% endif %}
+</div>
+<section class="panel">
+  <h2>Upcoming appointments</h2>
+  {% if appointments %}
+  <div class="table-wrap"><table><thead><tr><th>Date & time</th><th>Patient</th><th>Clinician</th><th>Status</th></tr></thead><tbody>
+  {% for item in appointments %}<tr><td>{{ item.appointment_at }}</td><td><a href="{{ url_for('patient_detail', patient_id=item.patient_id) }}">{{ item.first_name }} {{ item.last_name }}</a></td><td>{{ item.clinician or 'Unassigned' }}</td><td><span class="tag">{{ item.status|replace('_',' ') }}</span></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<p class="muted">No upcoming appointments.</p>{% endif %}
+</section>
+{% endblock %}

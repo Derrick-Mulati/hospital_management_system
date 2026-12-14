@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Appointments{% endblock %}
+{% block content %}
+<div class="actions" style="justify-content:space-between"><h1>Appointments</h1>{% if session.get('role') in ('admin','receptionist') %}<a class="button" href="{{ url_for('new_appointment') }}">Schedule appointment</a>{% endif %}</div>
+<section class="panel"><div class="table-wrap"><table><thead><tr><th>Date & time</th><th>Patient</th><th>Clinician</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead><tbody>
+{% for item in appointments %}<tr><td>{{ item.appointment_at }}</td><td><a href="{{ url_for('patient_detail', patient_id=item.patient_id) }}">{{ item.first_name }} {{ item.last_name }}</a></td><td>{{ item.clinician or 'Unassigned' }}</td><td>{{ item.reason }}</td><td>{{ item.status|replace('_',' ') }}</td><td>
+{% if session.get('role') in ('admin','receptionist') and item.status in ('scheduled','checked_in') %}<form class="inline" method="post" action="{{ url_for('update_appointment_status', appointment_id=item.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="status" value="{{ 'checked_in' if item.status == 'scheduled' else 'cancelled' }}"><button type="submit">{{ 'Check in' if item.status == 'scheduled' else 'Cancel' }}</button></form>{% endif %}
+{% if session.get('role') in ('admin','clinician') and item.status != 'cancelled' %}<a href="{{ url_for('new_encounter', appointment_id=item.id) }}">Encounter</a>{% endif %}
+</td></tr>{% else %}<tr><td colspan="6" class="muted">No appointments recorded.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

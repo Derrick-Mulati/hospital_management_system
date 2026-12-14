@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Schedule appointment{% endblock %}
+{% block content %}
+<h1>Schedule appointment</h1>
+<form class="panel" method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="patient_id">Patient *</label><select id="patient_id" name="patient_id" required><option value="">Choose a patient</option>{% for patient in patients %}<option value="{{ patient.id }}">{{ patient.last_name }}, {{ patient.first_name }} (#{{ patient.id }})</option>{% endfor %}</select>
+  <label for="clinician_id">Clinician</label><select id="clinician_id" name="clinician_id"><option value="">Unassigned</option>{% for clinician in clinicians %}<option value="{{ clinician.id }}">{{ clinician.username }}</option>{% endfor %}</select>
+  <label for="appointment_at">Date and time *</label><input id="appointment_at" name="appointment_at" type="datetime-local" required>
+  <label for="reason">Reason for visit *</label><input id="reason" name="reason" maxlength="300" required>
+  <button type="submit">Schedule</button>
+</form>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Patients{% endblock %}
+{% block content %}
+<div class="actions" style="justify-content:space-between"><h1>Patients</h1>{% if session.get('role') in ('admin','receptionist') %}<a class="button" href="{{ url_for('new_patient') }}">Register patient</a>{% endif %}</div>
+<section class="panel">
+  <form method="get" class="actions"><input style="max-width:420px;margin:0" name="q" value="{{ search }}" placeholder="Search name or phone" aria-label="Search patients"><button type="submit">Search</button></form>
+  <div class="table-wrap" style="margin-top:16px"><table><thead><tr><th>Patient</th><th>Date of birth</th><th>Phone</th><th></th></tr></thead><tbody>
+  {% for patient in patients %}<tr><td>{{ patient.last_name }}, {{ patient.first_name }}</td><td>{{ patient.date_of_birth }}</td><td>{{ patient.phone or '—' }}</td><td><a href="{{ url_for('patient_detail', patient_id=patient.id) }}">Open record</a></td></tr>{% else %}<tr><td colspan="4" class="muted">No matching patients.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endblock %}
